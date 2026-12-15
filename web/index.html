@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sample Register · Vivek Patel</title>
+    <meta
+      name="description"
+      content="Track fictional records from receipt through holds, review and archival."
+    />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="runtime.js"></script>
+    <script defer src="model.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
+      ><span> / &nbsp; Sample Register</span
+      ><a href="https://github.com/Vivekp088/laboratory-sample-validation">Source ↗</a>
+    </header>
+    <main>
+      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
+      <h1>Sample Register</h1>
+      <p id="desc">Track fictional records from receipt through holds, review and archival.</p>
+      <div id="stats"></div>
+      <div class="layout">
+        <aside>
+          <h2>Actions</h2>
+          <div id="actions"></div>
+          <form id="entry"></form>
+          <output role="status" id="notice"></output>
+        </aside>
+        <section>
+          <div id="tabs"></div>
+          <div class="bar">
+            <input
+              id="search"
+              type="search"
+              aria-label="Filter table"
+              placeholder="Filter any column…"
+            /><button id="export">Export CSV ↓</button><button id="print">Print</button>
+          </div>
+          <div id="chart"></div>
+          <div class="scroll">
+            <table>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="bar">
+            <span id="count"></span><button id="prev">← Previous</button
+            ><button id="next">Next →</button>
+          </div>
+        </section>
+      </div>
+      <details open>
+        <summary>Workspace &amp; file tools</summary>
+        <p id="guide"></p>
+        <div class="bar">
+          <button id="template">CSV template</button><button id="load">Import records</button
+          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
+          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+        </div>
+        <input type="file" hidden id="file" />
+        <p id="location"></p>
+        <p>
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
+          JSON backup before clearing site data or changing devices. Times use UTC.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
