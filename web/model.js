@@ -20,6 +20,11 @@ const model = {
         actor: "Operator",
       },
       apply(s, d, at) {
+        d.id = d.id.toUpperCase();
+        check(
+          /^[A-Z0-9][A-Z0-9-]{0,39}$/.test(d.id),
+          "Use 1–40 letters, digits or hyphens. Start with a letter or digit.",
+        );
         unique(s.rows, d.id);
         check(
           d.collected <= d.received && d.received <= day(at),
@@ -37,10 +42,14 @@ const model = {
         note: "Reason or evidence",
       },
       apply(s, d) {
+        d.id = d.id.toUpperCase();
         const r = lookup(s.rows, d.id);
         check(
           steps[r.stage].includes(d.stage),
-          "Current stage is " + r.stage + ". Next options are " + (steps[r.stage].join(", ") || "none"),
+          "Current stage is " +
+            r.stage +
+            ". Next options are " +
+            (steps[r.stage].join(", ") || "none"),
         );
         Object.assign(r, d);
         return d.id + " → " + d.stage;

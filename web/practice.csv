@@ -1,0 +1,5 @@
+id,material,collected,received,actor
+QC-101,Label card,2026-01-05,2026-01-06,Tech A
+QC-102,,2026-01-07,2026-01-08,Tech A
+QC-103,Record B,2026-01-09,2026-01-08,Tech B
+qc-101,Record C,2026-01-12,2026-01-13,Tech C

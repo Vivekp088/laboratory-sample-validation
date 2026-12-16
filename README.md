@@ -1,27 +1,29 @@
-# Laboratory sample tracking & validation
+# Laboratory Sample Tracking & Validation
 
-[Launch Sample Register](https://vivekp088.github.io/apps/samples/) · [All applications](https://vivekp088.github.io/apps/)
+**Python · SQLite · 2026** · [Launch register](https://vivekp088.github.io/apps/samples/) · [Practice CSV](web/practice.csv)
 
-Track fictional records from receipt through holds, review and archival.
+A database-backed prototype for checking completeness and consistency in fictional records. I wanted to catch two different failures. The first is a bad row entering the register. The second is a valid update losing its history.
 
-### Browser workflow
+## Run a quality review
 
-Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+1. Select **Check rows**. Row 3 lacks a material label, row 4 reverses dates and row 5 repeats QC-101 with different capitalization. The intake stays empty until all four rows pass.
+2. Edit the CSV or select **Use corrected example**. Add the validated batch. Select a record and record a hold with a reason. Return through review before verifying it.
+3. Download history for SQLite. In the project root, validate the file, import into a new local database and inspect one record.
 
-Use fictional records only. Check Pending for valid next steps. Resolve a hold through review before verification. Archived records are final. Operator labels are self-reported. This is a documentation exercise only.
+```sh
+python3 import_register.py samples-workspace.json
+python3 import_register.py samples-workspace.json --commit practice.sqlite
+python3 samples.py --db practice.sqlite history QC-101
+python3 -m unittest -v test_samples test_transfer
+```
 
-Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+The browser exercise runs separately in local storage. Python replays all events in memory against the state rules and then inserts the records and history together. Existing IDs reject the whole import. Use a separate database for each full snapshot. UTC timestamps come from the browser and operator names are self-reported. Keep a backup and use [Restore Check](https://vivekp088.github.io/apps/assurance/) to compare the recovered file.
 
-The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+**Validation evidence** · [16 core tests](test_samples.py) cover missing fields, duplicate IDs, impossible dates, state transitions, history protection and forced rollback. [Four transfer tests](test_transfer.py) exercise the import boundary. The browser workflow also runs a downloaded workspace through the Python validator in CI.
 
-Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+Use only synthetic paperwork. This is a learning project and makes no clinical or laboratory decisions.
 
----
-
-
-[Portfolio case study](https://vivekp088.github.io/#samples) · [Register](samples.py) · [16 automated tests](test_samples.py)
-
-A Python and SQLite prototype for tracking records from intake to archival. This public implementation uses synthetic IDs. It tracks documentation status only. It does not process patient information, determine sample suitability or qualify as a validated laboratory system.
+Open `web/index.html` to try the standalone browser tool. Run `node --test web/test.cjs` to exercise its data model.
 
 ### Walk through a discrepancy
 

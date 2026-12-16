@@ -3,26 +3,66 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sample Register · Vivek Patel</title>
+    <title>Laboratory Sample Tracking &amp; Validation</title>
     <meta
       name="description"
-      content="Track fictional records from receipt through holds, review and archival."
+      content="Check intake data and investigate a missing reference. Use fictional documentation only."
     />
     <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="workspace.css" />
     <script defer src="runtime.js"></script>
     <script defer src="model.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="workspace.js"></script>
   </head>
-  <body>
+  <body class="samples">
     <header>
-      <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
-      ><span> / &nbsp; Sample Register</span
-      ><a href="https://github.com/Vivekp088/laboratory-sample-validation">Source ↗</a>
+      <a href="./">Laboratory Sample Tracking &amp; Validation</a><a href="#records">Records</a
+      ><a href="#files">Files</a><a href="#help">Guide &amp; FAQ</a
+      ><a href="https://github.com/Vivekp088/laboratory-sample-validation">GitHub ↗</a>
     </header>
     <main>
-      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
-      <h1>Sample Register</h1>
-      <p id="desc">Track fictional records from receipt through holds, review and archival.</p>
+      <small>RECORD QUALITY &nbsp; / &nbsp; PYTHON + SQLITE &nbsp; / &nbsp; 2026</small>
+      <h1>Laboratory Sample Tracking &amp; Validation</h1>
+      <p>
+        Check intake data and investigate a missing reference. Use fictional documentation only.
+      </p>
+      <div class="bar launch">
+        <button id="example" class="primary">Open practice data</button
+        ><a href="#records">Enter my own records ↓</a><a href="#help">First exercise ↓</a>
+      </div>
+
+      <div class="workbench">
+        <section>
+          <small>01 / INTAKE</small>
+          <h2>Check a batch before saving</h2>
+          <p>
+            Paste CSV below. Find the missing label, reversed dates and repeated ID. Check the
+            repaired batch to unlock import.
+          </p>
+          <label for="batchText"
+            >Intake CSV · <a href="practice.csv" download>Download exercise</a></label
+          >
+          <textarea id="batchText" rows="6" spellcheck="false"></textarea>
+          <div class="bar">
+            <button id="checkBatch" class="primary">Check rows</button
+            ><button id="clean">Use corrected example</button
+            ><button id="append" disabled>Add validated batch</button>
+          </div>
+          <output id="quality"></output>
+          <ul id="issues"></ul>
+        </section>
+        <section>
+          <small>02 / TRACEABILITY</small>
+          <h2>Follow one record</h2>
+          <label>Record<select id="pick"></select></label>
+          <p id="state"></p>
+          <div id="steps" class="bar"></div>
+          <ol id="trail"></ol>
+          <button id="handoff">Download history for SQLite ↓</button>
+        </section>
+      </div>
+      <h2 id="records">Records &amp; history</h2>
       <div id="stats"></div>
       <div class="layout">
         <aside>
@@ -54,21 +94,58 @@
           </div>
         </section>
       </div>
-      <details open>
+      <details open id="files">
         <summary>Workspace &amp; file tools</summary>
         <p id="guide"></p>
         <div class="bar">
           <button id="template">CSV template</button><button id="load">Import records</button
-          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
-          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+          ><button id="save">Save workspace ↓</button><button id="restore">Restore JSON</button
+          ><button id="reset">Clear workspace</button>
         </div>
-        <input type="file" hidden id="file" />
+        <input type="file" hidden id="file" aria-label="Choose CSV or JSON" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
-          JSON backup before clearing site data or changing devices. Times use UTC.
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
+          a JSON backup before clearing site data or changing devices. Times use UTC.
         </p>
       </details>
+      <h2 id="help">Field guide</h2>
+      <div class="guide">
+        <details open>
+          <summary>Why does a hold block verification?</summary>
+          <p>
+            Choose Open practice data to investigate QC-1. A missing reference sheet put it on hold.
+            Choose Move to review, record a fictional operator and describe the correction. Verify
+            only after review. Archive ends the record. History keeps every earlier reason.
+          </p>
+        </details>
+        <details>
+          <summary>How do I check the file in Python?</summary>
+          <p>
+            Download history for SQLite. Put the JSON in the extracted project. With Python 3.11 or
+            later, run <code>python3 import_register.py samples-workspace.json</code>. Add
+            <code>--commit practice.sqlite</code> to import new IDs, then run
+            <code>python3 samples.py --db practice.sqlite list</code>. A conflict rolls back the
+            entire batch. Keep a fresh database per full export.
+          </p>
+        </details>
+        <details>
+          <summary>What do the tests prove?</summary>
+          <p>
+            Run <code>python3 -m unittest -v test_samples</code> for 16 core tests. They cover
+            completeness, impossible dates, state rules and rollback when history fails. Four
+            additional transfer tests check browser imports. Browser storage is local. SQLite runs
+            in Python. This prototype tracks paperwork only.
+          </p>
+          <a href="https://vivekp088.github.io/apps/assurance/">Verify a backup →</a>
+        </details>
+      </div>
+      <footer>
+        <a
+          href="https://github.com/Vivekp088/laboratory-sample-validation/archive/refs/heads/main.zip"
+          >Download full project ZIP ↓</a
+        >
+      </footer>
     </main>
   </body>
 </html>

@@ -232,6 +232,7 @@ function render() {
     current.events.length +
     " / 10,000 operations.";
   table();
+  if(typeof refreshLab==="function")refreshLab(current);
 }
 function table(print = false) {
   const rows = views[tab],
