@@ -14,7 +14,7 @@
     <script defer src="model.js"></script>
     <script defer src="app.js"></script>
     <script defer src="workspace.js"></script>
-  </head>
+  <link rel="stylesheet" href="surface.css"><script defer src="grid.bundle.js"></script></head>
   <body class="samples">
     <header>
       <a href="./">Laboratory Sample Tracking &amp; Validation</a><a href="#records">Records</a
@@ -23,7 +23,10 @@
     </header>
     <main>
       <small>RECORD QUALITY &nbsp; / &nbsp; PYTHON + SQLITE &nbsp; / &nbsp; 2026</small>
-      <h1>Laboratory Sample Tracking &amp; Validation</h1>
+      <h1>Laboratory Sample Tracking &amp; Validation</h1><div class="bar"><h2 id="countErrors"></h2><label>Open CSV<input type="file" id="gridUpload" accept=".csv"></label><button id="loadGrid">Reload intake text</button></div>
+<p>Select a cell and press Enter to save the correction. Use fictional records only.</p><details><summary>Practice source records</summary>QC-102 has the label Reference sheet. QC-103 arrived on 2026-01-10. The last sample is QC-104.</details>
+<div id="sheet"></div><details id="rowForm"><summary>Edit one record</summary><label>Row<select id="recordNumber"></select></label><div id="recordFields"></div><output id="rowError"></output></details>
+<div class="bar"><label>Reason for edits<input id="why" placeholder="Intake correction"></label><button id="transferBatch" class="primary">Import validated rows</button><button id="gridSave">Export audit trail ↓</button></div><output id="gridMsg"></output><details><summary>Revision history</summary><ol id="revisions"></ol></details>
       <p>
         Check intake data and investigate a missing reference. Use fictional documentation only.
       </p>
