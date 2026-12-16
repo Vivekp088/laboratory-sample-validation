@@ -1,0 +1,43 @@
+body.samples header {
+  width: 100%;
+  padding: 16px 3%;
+  background: #0d554c;
+}
+body.samples header a {
+  color: white;
+}
+body.samples h1 {
+  font: 700 clamp(25px, 3vw, 38px) system-ui;
+  max-width: none;
+}
+#sheet {
+  height: 305px;
+  width: 100%;
+  margin: 16px 0;
+}
+#sheet span {
+  color: inherit;
+}
+#sheet input {
+  color: #142a23;
+  background: white;
+  padding: 4px;
+}
+#countErrors {
+  margin-right: auto;
+}
+#recordFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 10px;
+}
+#recordFields input {
+  width: 100%;
+}
+body.samples main > details {
+  margin: 10px 0;
+  padding: 10px;
+}
+body.samples main > .bar label {
+  max-width: 100%;
+}
