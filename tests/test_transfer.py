@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
-from import_register import transfer
-from samples import connect, history
+from sample_register.transfer import transfer
+from sample_register.register import connect, history
 
 
 def record(name):
