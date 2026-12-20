@@ -1,5 +1,13 @@
 # Laboratory Sample Tracking & Validation
 
+## Repository layout
+
+- `sample_register/` — Python implementation.
+- `tests/` — Python regression tests.
+- `web/` — existing browser experience.
+- Root Python launchers preserve the documented CLI commands.
+
+
 **Python · SQLite · 2026** · [Launch register](https://vivekp088.github.io/apps/samples/) · [Practice CSV](web/practice.csv)
 
 A database-backed prototype for checking completeness and consistency in fictional records. I wanted to catch two different failures. The first is a bad row entering the register. The second is a valid update losing its history.
@@ -14,12 +22,12 @@ A database-backed prototype for checking completeness and consistency in fiction
 python3 import_register.py samples-workspace.json
 python3 import_register.py samples-workspace.json --commit practice.sqlite
 python3 samples.py --db practice.sqlite history QC-101
-python3 -m unittest -v test_samples test_transfer
+python3 -m unittest -v tests.test_samples tests.test_transfer
 ```
 
 The browser exercise runs separately in local storage. Python replays all events in memory against the state rules and then inserts the records and history together. Existing IDs reject the whole import. Use a separate database for each full snapshot. UTC timestamps come from the browser and operator names are self-reported. Keep a backup and use [Restore Check](https://vivekp088.github.io/apps/assurance/) to compare the recovered file.
 
-**Validation evidence** · [16 core tests](test_samples.py) cover missing fields, duplicate IDs, impossible dates, state transitions, history protection and forced rollback. [Four transfer tests](test_transfer.py) exercise the import boundary. The browser workflow also runs a downloaded workspace through the Python validator in CI.
+**Validation evidence** · [16 core tests](tests/test_samples.py) cover missing fields, duplicate IDs, impossible dates, state transitions, history protection and forced rollback. [Four transfer tests](tests/test_transfer.py) exercise the import boundary. The browser workflow also runs a downloaded workspace through the Python validator in CI.
 
 Use only synthetic paperwork. This is a learning project and makes no clinical or laboratory decisions.
 

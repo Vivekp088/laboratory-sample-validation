@@ -1,6 +1,6 @@
 import sqlite3
 import unittest
-from samples import add, connect, move, history
+from sample_register.register import add, connect, move, history
 
 
 class Register(unittest.TestCase):
