@@ -25,10 +25,6 @@ function inspect() {
   try {
     const records = parse(editor.value);
     check(records.length <= 1000, "Check at most 1,000 rows per batch.");
-    check(
-      Object.keys(records[0]).sort().join(",") === "actor,collected,id,material,received",
-      "Use the five headers from the exercise.",
-    );
     const seen = new Set(current.state.rows.map((r) => r.id)),
       problems = [],
       entries = [];

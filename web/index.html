@@ -30,6 +30,10 @@
         <button id="csvMode" aria-pressed="false" aria-controls="csvView">Paste CSV</button>
       </div>
       <p id="activeBatch" role="status"></p>
+      <details><summary>Intake rules</summary>
+        <p>Use the five template columns. IDs start with a letter or digit and allow hyphens, up to 40 characters. Capitalization does not make an ID unique. Include a material label and operator.</p>
+        <p>Use YYYY-MM-DD. Receipt must fall between collection and today (UTC). Check up to 1,000 rows in either editor. An invalid row stops the entire batch.</p>
+      </details>
       <div id="gridView"><div class="bar"><h2 id="countErrors"></h2><label>Open CSV<input type="file" id="gridUpload" accept=".csv"></label><button id="loadGrid">Reload intake text</button></div>
 <p>Select a cell and press Enter to save the correction.</p><details><summary>Practice source records</summary>QC-102 has the label Reference sheet. QC-103 arrived on 2026-01-10. The last sample is QC-104.</details>
 <div id="sheet"></div><details id="rowForm"><summary>Edit one record</summary><label>Row<select id="recordNumber"></select></label><div id="recordFields"></div><output id="rowError"></output></details>
