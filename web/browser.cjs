@@ -24,8 +24,23 @@ const assert = require("node:assert/strict"),
       await p.goto(process.env.LAB_URL || base);
       await fits();
 
+      assert.equal(await p.innerText("#countErrors"), "3 to review");
+      assert(await p.isHidden("#quality"));
+      await p.click("#csvMode");
+      assert(await p.isHidden("#transferBatch"));
       assert.equal(await p.locator("#issues li").count(), 3);
       assert(await p.isDisabled("#append"));
+      await p.click("#clean");
+      assert.match(await p.innerText("#quality"), /4 of 4 valid/);
+      assert(await p.isHidden("#countErrors"));
+      await p.click("#gridMode");
+      assert(await p.isDisabled("#transferBatch"));
+      assert(await p.isHidden("#append"));
+      await p.click("#csvMode");
+      await p.fill("#batchText", "bad,header\n1,2");
+      await p.click("#checkBatch");
+      assert(await p.isDisabled("#append"));
+      assert.equal(await p.locator("#pick option").count(), 0);
       await p.click("#clean");
       await p.click("#append");
       assert.equal(await p.locator("#pick option").count(), 4);
