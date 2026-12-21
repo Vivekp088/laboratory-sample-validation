@@ -71,7 +71,7 @@ function batch(model, previous, entries) {
             x = +x;
           }
           if (kind === "date")
-            check(/^\d{4}-\d\d-\d\d$/.test(x) && day(Date.parse(x)) === x, "Invalid date");
+            check(Number.isFinite(Date.parse(x)) && /^\d{4}-\d\d-\d\d$/.test(x) && day(Date.parse(x)) === x, "Invalid date");
           if (kind === "pick") check(extra.split("|").includes(x), "Choose " + label + " from " + extra);
         }
         data[key] = x;
@@ -97,23 +97,40 @@ function csv(rows) {
     .join("\r\n");
 }
 function parse(text) {
+  check(text.length <= 4000000, "Maximum CSV input is 4 million characters.");
   const rows = [];
   let row = [],
     v = "",
-    quoted = false;
+    quoted = false,
+    closed = false;
   text = text.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
   for (let i = 0; i <= text.length; i++) {
     const c = text[i] ?? "\n";
+    if (closed && c !== "," && c !== "\n") {
+      check(c === " " || c === "\t", "Unexpected text after a closing quote.");
+      continue;
+    }
     if (c === '"') {
       if (quoted && text[i + 1] === '"') {
         v += '"';
         i++;
-      } else quoted = !quoted;
+      } else if (quoted) {
+        quoted = false;
+        closed = true;
+      } else {
+        check(!v.trim(), "A quoted field must begin with a quote.");
+        quoted = true;
+      }
     } else if (!quoted && (c === "," || c === "\n")) {
+      closed = false;
+      check(row.length < 5, "Use only the five sample intake columns.");
       row.push(v.trim());
       v = "";
       if (c === "\n") {
-        if (row.some(Boolean)) rows.push(row);
+        if (row.length > 1 || row.some(Boolean)) {
+          check(rows.length <= 10000, "At most 10,000 data rows.");
+          rows.push(row);
+        }
         row = [];
       }
     } else v += c;
@@ -123,6 +140,10 @@ function parse(text) {
   check(
     heads.every(Boolean) && new Set(heads).size === heads.length,
     "Invalid or duplicate column names.",
+  );
+  check(
+    [...heads].sort().join(",") === "actor,collected,id,material,received" && heads.length === 5,
+    "Expected id, material, collected, received and actor.",
   );
   return rows.map((r, i) => {
     check(r.length === heads.length, "Check CSV row " + (i + 2));

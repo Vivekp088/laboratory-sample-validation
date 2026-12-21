@@ -10,11 +10,17 @@
 
 **Python · SQLite · 2026** · [Launch register](https://vivekp088.github.io/apps/samples/) · [Practice CSV](web/practice.csv)
 
-A database-backed prototype for checking completeness and consistency in fictional records. I wanted to catch two different failures. The first is a bad row entering the register. The second is a valid update losing its history.
+Check sample intake and follow each decision through a local SQLite register. I wanted to catch two different failures. The first is a bad row entering the register. The second is a valid update losing its history.
+
+## Browser intake rules
+
+Grid, pasted CSV and file import share a parser. Use exactly the five headers in the [practice file](web/practice.csv). Quote fields containing commas and double any embedded quote. The grid and pasted batch accept up to 1,000 records. A file import can use the remaining workspace capacity of 10,000 total operations.
+
+IDs contain 1–40 letters, digits or hyphens, start with a letter or digit and are checked for duplicates in uppercase. Material and operator are required. Dates use YYYY-MM-DD and must satisfy collection ≤ receipt ≤ operation date in UTC. A bad row rejects the entire batch. Correct the draft and validate again. Browser changes stay local until exported.
 
 ## Run a quality review
 
-1. Select **Check rows**. Row 3 lacks a material label, row 4 reverses dates and row 5 repeats QC-101 with different capitalization. The intake stays empty until all four rows pass.
+1. Select **Paste CSV**, then **Check rows**. Row 3 lacks a material label, row 4 reverses dates and row 5 repeats QC-101 with different capitalization. The intake stays empty until all four rows pass.
 2. Edit the CSV or select **Use corrected example**. Add the validated batch. Select a record and record a hold with a reason. Return through review before verifying it.
 3. Download history for SQLite. In the project root, validate the file, import into a new local database and inspect one record.
 
