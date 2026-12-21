@@ -10,6 +10,9 @@ body.samples h1 {
   font: 700 clamp(25px, 3vw, 38px) system-ui;
   max-width: none;
 }
+#gridView[hidden], #csvView[hidden] { display:none !important; }
+.samples .workbench:has(#csvView[hidden]) { grid-template-columns: minmax(0,1fr); }
+.samples button[aria-pressed=true] { background:#075b50;color:white; }
 #sheet {
   height: 305px;
   width: 100%;

@@ -6,7 +6,7 @@
     <title>Laboratory Sample Tracking &amp; Validation</title>
     <meta
       name="description"
-      content="Check intake data and investigate a missing reference. Use fictional documentation only."
+      content="Check intake data and investigate a missing reference. Use non-sensitive records."
     />
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="workspace.css" />
@@ -23,21 +23,26 @@
     </header>
     <main>
       <small>RECORD QUALITY &nbsp; / &nbsp; PYTHON + SQLITE &nbsp; / &nbsp; 2026</small>
-      <h1>Laboratory Sample Tracking &amp; Validation</h1><div class="bar"><h2 id="countErrors"></h2><label>Open CSV<input type="file" id="gridUpload" accept=".csv"></label><button id="loadGrid">Reload intake text</button></div>
-<p>Select a cell and press Enter to save the correction. Use fictional records only.</p><details><summary>Practice source records</summary>QC-102 has the label Reference sheet. QC-103 arrived on 2026-01-10. The last sample is QC-104.</details>
+      <h1>Laboratory Sample Tracking &amp; Validation</h1>
+      <p>Practice register · Use authorized, non-sensitive records. Changes stay in this browser.</p>
+      <div class="bar" role="group" aria-label="Intake mode">
+        <button id="gridMode" aria-pressed="true" aria-controls="gridView">Edit grid</button>
+        <button id="csvMode" aria-pressed="false" aria-controls="csvView">Paste CSV</button>
+      </div>
+      <p id="activeBatch" role="status"></p>
+      <div id="gridView"><div class="bar"><h2 id="countErrors"></h2><label>Open CSV<input type="file" id="gridUpload" accept=".csv"></label><button id="loadGrid">Reload intake text</button></div>
+<p>Select a cell and press Enter to save the correction.</p><details><summary>Practice source records</summary>QC-102 has the label Reference sheet. QC-103 arrived on 2026-01-10. The last sample is QC-104.</details>
 <div id="sheet"></div><details id="rowForm"><summary>Edit one record</summary><label>Row<select id="recordNumber"></select></label><div id="recordFields"></div><output id="rowError"></output></details>
 <div class="bar"><label>Reason for edits<input id="why" placeholder="Intake correction"></label><button id="transferBatch" class="primary">Import validated rows</button><button id="gridSave">Export audit trail ↓</button></div><output id="gridMsg"></output><details><summary>Revision history</summary><ol id="revisions"></ol></details>
-      <p>
-        Check intake data and investigate a missing reference. Use fictional documentation only.
-      </p>
+      </div>
       <div class="bar launch">
         <button id="example" class="primary">Open practice data</button
         ><a href="#records">Enter my own records ↓</a><a href="#help">First exercise ↓</a>
       </div>
 
       <div class="workbench">
-        <section>
-          <small>01 / INTAKE</small>
+        <section id="csvView" hidden>
+          <small>01 / CSV INTAKE</small>
           <h2>Check a batch before saving</h2>
           <p>
             Paste CSV below. Find the missing label, reversed dates and repeated ID. Check the
@@ -118,7 +123,7 @@
           <summary>Why does a hold block verification?</summary>
           <p>
             Choose Open practice data to investigate QC-1. A missing reference sheet put it on hold.
-            Choose Move to review, record a fictional operator and describe the correction. Verify
+            Choose Move to review, record the operator ID and describe the correction. Verify
             only after review. Archive ends the record. History keeps every earlier reason.
           </p>
         </details>

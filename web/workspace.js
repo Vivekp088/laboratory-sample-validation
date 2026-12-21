@@ -58,6 +58,20 @@ function inspect() {
     $("#quality").textContent = e.message;
   }
 }
+// The two editors keep independent drafts. Only the active editor offers a commit.
+function switchIntake(grid) {
+  $("#gridView").hidden = !grid;
+  $("#csvView").hidden = grid;
+  $("#gridMode").setAttribute("aria-pressed", String(grid));
+  $("#csvMode").setAttribute("aria-pressed", String(!grid));
+  $("#activeBatch").textContent = grid
+    ? "Grid draft active. Open a file or reload the CSV draft to replace these rows."
+    : "CSV draft active. Changes apply to this batch only. Your grid draft is retained.";
+  if (!grid) inspect();
+}
+$("#gridMode").onclick = () => switchIntake(true);
+$("#csvMode").onclick = () => switchIntake(false);
+switchIntake(true);
 editor.oninput = invalidate;
 $("#checkBatch").onclick = inspect;
 $("#clean").onclick = () => {
