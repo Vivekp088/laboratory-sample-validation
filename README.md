@@ -1,5 +1,7 @@
 # Laboratory Sample Tracking & Validation
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/samples/)
+
 ## Repository layout
 
 - `sample_register/` — Python implementation.
